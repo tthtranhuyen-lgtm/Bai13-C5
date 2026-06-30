@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="vi">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Học Tiếng Trung - Giao Thông</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <style>
+:root{--vh:1vh;--primary:#f472b6;--primary-light:#fce7f3;--primary-dark:#db2777;--pink:#ec4899;--pink-light:#fce7f3;--bg:#fdf2f8;--card:#ffffff;--text:#1f2937;--text-muted:#6b7280;--shadow:0 4px 24px rgba(236,72,153,0.15);--gradient-start:#f472b6;--gradient-end:#8b5cf6}
+[data-theme="dark"]{--bg:#1a1a2e;--card:#16213e;--text:#f1f5f9;--text-muted:#94a3b8;--shadow:0 4px 24px rgba(0,0,0,0.3);--gradient-start:#ec4899;--gradient-end:#6d28d9}
+*{box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);margin:0;min-height:calc(100*min(var(--vh,1vh),1vh));transition:background .3s,color .3s;position:relative;overflow-x:hidden}
+/* Animated background */
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;background:radial-gradient(circle at 20% 50%,rgba(244,114,182,0.08) 0%,transparent 50%),radial-gradient(circle at 80% 50%,rgba(139,92,246,0.08) 0%,transparent 50%),radial-gradient(circle at 50% 20%,rgba(236,72,153,0.05) 0%,transparent 40%);animation:bgPulse 8s ease-in-out infinite}
+@keyframes bgPulse{0%,100%{opacity:0.6}50%{opacity:1}}
+/* Floating shapes */
+.floating-shapes{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:-1;overflow:hidden}
+.shape{position:absolute;border-radius:50%;opacity:0.15;animation:floatShape 20s ease-in-out infinite}
+.shape:nth-child(1){width:300px;height:300px;background:radial-gradient(circle,#f472b6,#8b5cf6);top:-50px;left:-100px;animation-delay:0s}
+.shape:nth-child(2){width:400px;height:400px;background:radial-gradient(circle,#ec4899,#f59e0b);bottom:-150px;right:-100px;animation-delay:-7s}
+.shape:nth-child(3){width:200px;height:200px;background:radial-gradient(circle,#8b5cf6,#ec4899);top:40%;left:60%;animation-delay:-14s}
+.shape:nth-child(4){width:150px;height:150px;background:radial-gradient(circle,#f59e0b,#f472b6);bottom:30%;left:10%;animation-delay:-3s}
+.shape:nth-child(5){width:100px;height:100px;background:radial-gradient(circle,#10b981,#3b82f6);top:15%;right:15%;animation-delay:-10s}
+@keyframes floatShape{0%,100%{transform:translate(0,0) scale(1) rotate(0deg)}25%{transform:translate(30px,-40px) scale(1.1) rotate(90deg)}50%{transform:translate(-20px,30px) scale(0.9) rotate(180deg)}75%{transform:translate(40px,20px) scale(1.05) rotate(270deg)}}
+/* Floating hearts/clouds */
+.floating-emoji{position:fixed;pointer-events:none;z-index:-1;font-size:2rem;opacity:0.1;animation:floatEmoji 25s ease-in-out infinite}
+.floating-emoji:nth-child(1){top:10%;left:5%;animation-delay:0s;font-size:3rem}
+.floating-emoji:nth-child(2){top:20%;right:8%;animation-delay:-5s;font-size:2.5rem}
+.floating-emoji:nth-child(3){bottom:25%;left:12%;animation-delay:-10s;font-size:2rem}
+.floating-emoji:nth-child(4){bottom:15%;right:5%;animation-delay:-15s;font-size:3.5rem}
+.floating-emoji:nth-child(5){top:50%;left:50%;animation-delay:-8s;font-size:2rem}
+.floating-emoji:nth-child(6){top:5%;left:45%;animation-delay:-3s;font-size:1.8rem}
+.floating-emoji:nth-child(7){bottom:40%;right:3%;animation-delay:-12s;font-size:2.2rem}
+@keyframes floatEmoji{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}25%{transform:translateY(-40px) rotate(10deg) scale(1.1)}50%{transform:translateY(20px) rotate(-5deg) scale(0.9)}75%{transform:translateY(-20px) rotate(8deg) scale(1.05)}}
+.han{font-family:'Noto Sans SC','DM Sans',sans-serif;font-size:2rem;font-weight:700}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:1.5rem;transition:transform .2s,box-shadow .2s;border:1px solid rgba(244,114,182,0.1);backdrop-filter:blur(10px);background:rgba(255,255,255,0.92)}
+[data-theme="dark"] .card{background:rgba(22,33,62,0.92)}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(236,72,153,0.2)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.5rem;border-radius:14px;font-weight:600;cursor:pointer;border:none;font-size:1rem;min-height:48px;transition:all .3s;position:relative;overflow:hidden}
+.btn-primary{background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end));color:#fff}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(236,72,153,0.4)}
+.btn-pink{background:var(--pink);color:#fff}
+.btn-pink:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(236,72,153,0.4)}
+.btn-outline{background:transparent;border:2px solid var(--primary);color:var(--primary)}
+.btn-outline:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
+.flashcard{perspective:1000px;cursor:pointer;width:100%;max-width:380px;height:300px;margin:0 auto}
+.flashcard-inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(0.34,1.56,0.64,1);transform-style:preserve-3d}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.flashcard-front,.flashcard-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;box-shadow:var(--shadow)}
+.flashcard-front{background:linear-gradient(135deg,#fce7f3,#fdf2f8)}
+.flashcard-back{background:linear-gradient(135deg,#fdf2f8,#ede9fe);transform:rotateY(180deg)}
+.drag-item{display:inline-block;padding:.5rem 1rem;background:linear-gradient(135deg,#fce7f3,#fdf2f8);border:2px solid var(--primary);border-radius:12px;cursor:grab;font-weight:500;margin:.25rem;touch-action:none;min-height:44px;user-select:none;transition:all .2s}
+.drag-item:hover{transform:scale(1.05);box-shadow:0 2px 12px rgba(236,72,153,0.2)}
+.drag-item:active{cursor:grabbing;opacity:.7}
+.drop-zone{display:inline-block;min-width:80px;min-height:40px;border:2px dashed var(--pink);border-radius:12px;padding:.25rem .5rem;vertical-align:middle;transition:all .3s;background:rgba(236,72,153,0.05)}
+.drop-zone.filled{border-style:solid;background:var(--pink-light)}
+.drop-zone.correct{border-color:#10b981;background:#d1fae5;animation:correctPop .3s}
+.drop-zone.wrong{border-color:#ef4444;background:#fee2e2;animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes correctPop{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.messenger{max-width:500px;margin:0 auto}
+.msg{max-width:80%;padding:.75rem 1.25rem;border-radius:18px;margin:.5rem 0;font-size:.95rem;line-height:1.5;animation:fadeIn .3s}
+.msg-left{background:#f3e8ff;border-bottom-left-radius:4px;align-self:flex-start;color:#4c1d95}
+.msg-right{background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end));color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.progress-bar{height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gradient-start),var(--gradient-end));border-radius:99px;transition:width .5s cubic-bezier(0.34,1.56,0.64,1)}
+.section{display:none;padding:1rem;max-width:900px;margin:0 auto;animation:fadeIn .4s}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.nav-fab{position:fixed;bottom:1.5rem;right:1.5rem;z-index:100}
+.badge{display:inline-flex;align-items:center;gap:.25rem;padding:.25rem .75rem;border-radius:99px;font-size:.8rem;font-weight:600;background:linear-gradient(135deg,#fce7f3,#fdf2f8);color:var(--pink);border:1px solid rgba(236,72,153,0.2)}
+.badge i{width:14px;height:14px}
+textarea{width:100%;min-height:120px;border:2px solid #e5e7eb;border-radius:14px;padding:1rem;font-size:1rem;font-family:'Noto Sans SC','DM Sans',sans-serif;resize:vertical;background:var(--card);color:var(--text);transition:border .3s}
+textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(244,114,182,0.1)}
+input[type="text"]{width:100%;padding:.75rem 1rem;border:2px solid #e5e7eb;border-radius:14px;font-size:1rem;background:var(--card);color:var(--text);transition:border .3s}
+input[type="text"]:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(244,114,182,0.1)}
+.confetti-piece{position:fixed;width:10px;height:10px;border-radius:2px;animation:confetti-fall 3s ease-out forwards;pointer-events:none;z-index:9999}
+@keyframes confetti-fall{0%{transform:translateY(-100px) rotate(0) scale(1);opacity:1}100%{transform:translateY(100vh) rotate(720deg) scale(0.5);opacity:0}}
+.word-card{display:inline-flex;align-items:center;padding:.5rem 1rem;background:linear-gradient(135deg,#fce7f3,#fdf2f8);border:2px solid var(--primary);border-radius:12px;cursor:grab;font-weight:500;margin:.25rem;min-height:44px;user-select:none;touch-action:none;transition:all .2s}
+.word-card:hover{transform:scale(1.05);box-shadow:0 2px 12px rgba(236,72,153,0.2)}
+.word-card.placed{opacity:.4;cursor:default;transform:scale(0.95)}
+.sentence-slot{min-height:48px;border:2px dashed #d1d5db;border-radius:14px;padding:.5rem;display:flex;flex-wrap:wrap;gap:.25rem;min-width:100%;background:rgba(244,114,182,0.03);transition:border .3s}
+.sentence-slot .word-card{cursor:pointer}
+.speed-btn{padding:.25rem .75rem;border-radius:8px;border:1px solid #d1d5db;background:var(--card);cursor:pointer;font-size:.85rem;transition:all .2s}
+.speed-btn.active{background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end));color:#fff;border-color:var(--primary)}
+.speed-btn:hover{transform:scale(1.05)}
+.motivation-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;background:linear-gradient(135deg,#fce7f3,#fdf2f8);border-radius:99px;font-weight:600;border:1px solid rgba(236,72,153,0.2)}
+.motivation-badge .emoji{font-size:1.2rem}
+.level-star{color:#f59e0b;font-size:1.2rem;animation:float 2s ease-in-out infinite}
+@media(max-width:640px){.han{font-size:1.5rem}.flashcard{height:260px;max-width:320px}}
+  </style>
+ </head>
+ <body>
+  <!-- Floating shapes background -->
+  <div class="floating-shapes">
+   <div class="shape"></div>
+   <div class="shape"></div>
+   <div class="shape"></div>
+   <div class="shape"></div>
+   <div class="shape"></div>
+  </div>
+  <!-- Floating emojis -->
+  <div class="floating-emoji">🌸</div>
+  <div class="floating-emoji">☁️</div>
+  <div class="floating-emoji">✨</div>
+  <div class="floating-emoji">🌺</div>
+  <div class="floating-emoji">🦋</div>
+  <div class="floating-emoji">🌙</div>
+  <div class="floating-emoji">⭐</div>
+
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-opacity-90" style="background:var(--card);border-bottom:1px solid rgba(236,72,153,0.1)">
+   <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+     <span class="text-2xl">🌸</span>
+     <h1 class="text-xl font-bold" style="background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Học Tiếng Trung</h1>
+    </div>
+    <div class="flex items-center gap-3">
+     <div class="flex items-center gap-2">
+      <span class="level-star">⭐</span>
+      <span id="score-display" class="font-bold text-lg" style="color:var(--pink)">0</span>
+      <span class="text-sm" style="color:var(--text-muted)">điểm</span>
+     </div>
+     <button id="theme-toggle" class="btn-outline btn p-2" style="min-height:40px;padding:.5rem;border-radius:99px" aria-label="Toggle dark mode">
+      <i data-lucide="moon" style="width:20px;height:20px"></i>
+     </button>
+    </div>
+   </div>
+   <div class="px-4 pb-2">
+    <div class="flex items-center gap-3">
+     <div class="progress-bar flex-1">
+      <div id="global-progress" class="progress-fill" style="width:0%"></div>
+     </div>
+     <span id="progress-text" class="text-xs font-medium" style="color:var(--text-muted)">0%</span>
+    </div>
+   </div>
+  </header>
+
+  <main class="pb-24">
+   <!-- HOME -->
+   <section id="sec-home" class="section active">
+    <div class="text-center py-8">
+     <div class="text-6xl mb-4 animate-bounce">📚</div>
+     <h2 class="text-3xl font-bold mb-2" style="background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Ôn tập bài 13</h2>
+     <p class="text-lg" style="color:var(--text-muted)">Chủ đề: <strong style="color:var(--pink)">Giao Thông</strong> 🚗</p>
+    </div>
+
+    <div class="max-w-2xl mx-auto px-4">
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <button onclick="showSection('sec-vocab')" class="card p-5 w-full text-left cursor-pointer hover:shadow-md transition-all group" style="border:none;border:1px solid rgba(236,72,153,0.1)">
+       <div class="flex items-center gap-4">
+        <span class="text-3xl group-hover:scale-110 transition-transform">📚</span>
+        <div>
+         <div class="font-semibold text-lg">Từ Vựng</div>
+         <div class="text-sm" style="color:var(--text-muted)">25 từ vựng qua flashcard</div>
+        </div>
+       </div>
+      </button>
+      <button onclick="showSection('sec-exercises')" class="card p-5 w-full text-left cursor-pointer hover:shadow-md transition-all group" style="border:none;border:1px solid rgba(236,72,153,0.1)">
+       <div class="flex items-center gap-4">
+        <span class="text-3xl group-hover:scale-110 transition-transform">🎮</span>
+        <div>
+         <div class="font-semibold text-lg">Luyện Tập</div>
+         <div class="text-sm" style="color:var(--text-muted)">5 bài tập tương tác</div>
+        </div>
+       </div>
+      </button>
+      <button onclick="showSection('sec-listening')" class="card p-5 w-full text-left cursor-pointer hover:shadow-md transition-all group" style="border:none;border:1px solid rgba(236,72,153,0.1)">
+       <div class="flex items-center gap-4">
+        <span class="text-3xl group-hover:scale-110 transition-transform">🎧</span>
+        <div>
+         <div class="font-semibold text-lg">Luyện Nghe</div>
+         <div class="text-sm" style="color:var(--text-muted)">Nghe và làm bài tập</div>
+        </div>
+       </div>
+      </button>
+      <button onclick="showSection('sec-writing')" class="card p-5 w-full text-left cursor-pointer hover:shadow-md transition-all group" style="border:none;border:1px solid rgba(236,72,153,0.1)">
+       <div class="flex items-center gap-4">
+        <span class="text-3xl group-hover:scale-110 transition-transform">✍️</span>
+        <div>
+         <div class="font-semibold text-lg">Luyện Viết</div>
+         <div class="text-sm" style="color:var(--text-muted)">Viết đoạn văn 5-8 câu</div>
+        </div>
+       </div>
+      </button>
+      <button onclick="showSection('sec-test')" class="card p-5 w-full text-left cursor-pointer hover:shadow-md transition-all group md:col-span-2" style="border:none;border:1px solid rgba(236,72,153,0.1)">
+       <div class="flex items-center gap-4">
+        <span class="text-3xl group-hover:scale-110 transition-transform">🏆</span>
+        <div>
+         <div class="font-semibold text-lg">Thành Tích</div>
+         <div class="text-sm" style="color:var(--text-muted)">Xem điểm và huy hiệu</div>
+        </div>
+       </div>
+      </button>
+     </div>
+
+     <div class="mt-6 text-center">
+      <div id="badges-display" class="flex flex-wrap justify-center gap-2"></div>
+      <div id="streak-display" class="mt-3"></div>
+     </div>
+    </div>
+   </section>
+
+   <!-- VOCABULARY -->
+   <section id="sec-vocab" class="section">
+    <div class="max-w-2xl mx-auto px-4">
+     <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-bold" style="background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end));-webkit-background-clip:text;-webkit-text-fill-color:transparent">📚 Từ Vựng</h2>
+      <button class="btn btn-outline p-2" onclick="showSection('sec-home')" style="min-height:40px;padding:.5rem;border-radius:99px" title="Quay về trang chủ">
+       <i data-lucide="home" style="width:20px;height:20px"></i>
+      </button>
+     </div>
+    </div>
+    <div id="flashcard-container">
+     <div class="flashcard" id="current-flashcard" onclick="flipCard()">
+      <div class="flashcard-inner">
+       <div class="flashcard-front">
+        <div id="fc-hanzi" class="han"></div>
+        <div id="fc-pinyin" class="text-lg mt-2" style="color:var(--text-muted)"></div>
+        <div class="mt-4 flex items-center gap-2 text-sm" style="color:var(--pink)">
+         <span>👆</span> Nhấn để lật
+        </div>
+       </div>
+       <div class="flashcard-back">
+        <div id="fc-meaning" class="text-xl font-bold mb-2"></div>
+        <div id="fc-example" class="text-sm" style="color:var(--text-muted)"></div>
+        <button class="btn btn-primary mt-3" onclick="event.stopPropagation();speakWord()" style="font-size:.85rem;padding:.5rem 1rem">🔊 Nghe</button>
+       </div>
+      </div>
+     </div>
+     <div class="flex justify-center gap-3 mt-6">
+      <button class="btn btn-outline" onclick="prevCard()">⬅ Trước</button>
+      <span id="fc-counter" class="flex items-center font-bold" style="color:var(--pink)">1/25</span>
+      <button class="btn btn-primary" onclick="nextCard()">Sau ➡</button>
+     </div>
+     <div class="flex justify-center gap-3 mt-6">
+      <button class="btn btn-pink" onclick="showSection('sec-exercises')">✨ Luyện Tập Ngay!</button>
+     </div>
+    </div>
+   </section>
+
+   <!-- EXERCISES -->
+   <section id="sec-exercises" class="section">
+    <div class="max-w-2xl mx-auto px-4">
+     <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-bold" style="background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end));-webkit-background-clip:text;-webkit-text-fill-color:transparent">🎮 Luyện Tập</h2>
+      <button class="btn btn-outline p-2" onclick="showSection('sec-home')" style="min-height:40px;padding:.5rem;border-radius:99px" title="Quay về trang chủ">
+       <i data-lucide="home" style="width:20px;height:20px"></i>
+      </button>
+     </div>
+    </div>
+    <div class="flex flex-wrap justify-center gap-2 mb-6">
+     <button class="btn btn-primary text-sm" onclick="showExercise(1)">Bài 1</button>
+     <button class="btn btn-outline text-sm" onclick="showExercise(2)">Bài 2</button>
+     <button class="btn btn-outline text-sm" onclick="showExercise(3)">Bài 3</button>
+     <button class="btn btn-outline text-sm" onclick="showExercise(4)">Bài 4</button>
+     <button class="btn btn-outline text-sm" onclick="showExercise(5)">Bài 5</button>
+    </div>
+    <div id="exercise-content"></div>
+   </section>
+
+   <!-- LISTENING -->
+   <section id="sec-listening" class="section">
+    <div class="max-w-2xl mx-auto px-4">
+     <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-bold" style="background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end));-webkit-background-clip:text;-webkit-text-fill-color:transparent">🎧 Luyện Nghe</h2>
+      <button class="btn btn-outline p-2" onclick="showSection('sec-home')" style="min-height:40px;padding:.5rem;border-radius:99px" title="Quay về trang chủ">
+       <i data-lucide="home" style="width:20px;height:20px"></i>
+      </button>
+     </div>
+    </div>
+    <div class="card mb-6">
+     <div class="flex items-center gap-3 mb-3 flex-wrap">
+      <button id="audio-play-btn" class="btn btn-primary" onclick="toggleAudio()" style="border-radius:99px;padding:.75rem 1.5rem">
+       <i data-lucide="play" style="width:20px;height:20px"></i> Nghe
+      </button>
+      <button class="btn btn-outline" onclick="replayAudio()" style="border-radius:99px;padding:.75rem">
+       <i data-lucide="rotate-ccw" style="width:18px;height:18px"></i>
+      </button>
+      <div class="flex gap-1">
+       <button class="speed-btn" data-speed="0.75" onclick="setSpeed(0.75)">0.75x</button>
+       <button class="speed-btn active" data-speed="1" onclick="setSpeed(1)">1x</button>
+       <button class="speed-btn" data-speed="1.25" onclick="setSpeed(1.25)">1.25x</button>
+      </div>
+     </div>
+     <div id="audio-text" class="hidden card mt-4" style="font-family:'Noto Sans SC',sans-serif;line-height:2.2;font-size:1.1rem;background:var(--primary-light)"></div>
+     <button class="btn btn-outline mt-3 text-sm" onclick="document.getElementById('audio-text').classList.toggle('hidden')">📖 Hiện/Ẩn văn bản</button>
+    </div>
+    <div class="flex flex-wrap gap-2 mb-4">
+     <button class="btn btn-pink text-sm" onclick="showListenEx(1)">Điền từ</button>
+     <button class="btn btn-outline text-sm" onclick="showListenEx(2)">Đúng/Sai</button>
+     <button class="btn btn-outline text-sm" onclick="showListenEx(3)">Trả lời</button>
+    </div>
+    <div id="listen-exercise-content"></div>
+   </section>
+
+   <!-- WRITING -->
+   <section id="sec-writing" class="section">
+    <div class="max-w-2xl mx-auto px-4">
+     <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-bold" style="background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end));-webkit-background-clip:text;-webkit-text-fill-color:transparent">✍️ Luyện Viết</h2>
+      <button class="btn btn-outline p-2" onclick="showSection('sec-home')" style="min-height:40px;padding:.5rem;border-radius:99px" title="Quay về trang chủ">
+       <i data-lucide="home" style="width:20px;height:20px"></i>
+      </button>
+     </div>
+    </div>
+    <div class="card">
+     <p class="font-semibold mb-2 text-lg" style="color:var(--pink)">📝 Viết đoạn văn về tai nạn giao thông</p>
+     <p class="text-sm mb-4" style="color:var(--text-muted)">💡 Sử dụng ít nhất 6 từ trong danh sách từ vựng. Viết 5–8 câu.</p>
+     <textarea id="writing-area" placeholder="💭 Viết đoạn văn của bạn ở đây..." oninput="countWriting()" style="min-height:150px"></textarea>
+     <div class="flex flex-wrap gap-4 mt-3 text-sm" style="color:var(--text-muted)">
+      <span>📄 Số câu: <strong id="w-sentences" style="color:var(--pink)">0</strong></span>
+      <span>🀄 Chữ Hán: <strong id="w-hanzi" style="color:var(--pink)">0</strong></span>
+      <span>📚 Từ vựng: <strong id="w-vocab" style="color:var(--pink)">0</strong></span>
+     </div>
+     <div id="w-vocab-list" class="mt-2 text-sm flex flex-wrap gap-1"></div>
+     <button class="btn btn-primary mt-4" onclick="checkWriting()">✅ Kiểm tra</button>
+     <div id="writing-feedback" class="mt-3 hidden card" style="background:var(--primary-light);border:1px solid rgba(236,72,153,0.2)"></div>
+    </div>
+   </section>
+
+   <!-- TEST -->
+   <section id="sec-test" class="section">
+    <div class="max-w-2xl mx-auto px-4">
+     <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-bold" style="background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end));-webkit-background-clip:text;-webkit-text-fill-color:transparent">🏆 Thành Tích</h2>
+      <button class="btn btn-outline p-2" onclick="showSection('sec-home')" style="min-height:40px;padding:.5rem;border-radius:99px" title="Quay về trang chủ">
+       <i data-lucide="home" style="width:20px;height:20px"></i>
+      </button>
+     </div>
+    </div>
+    <div class="card text-center">
+     <div class="text-6xl mb-4">🏆</div>
+     <p class="text-xl font-bold mb-2">Tổng điểm: <span id="total-score-display" style="color:var(--pink)">0</span></p>
+     <div id="test-badges" class="flex justify-center gap-2 mb-4 flex-wrap"></div>
+     <div id="test-stats" class="text-left mt-4"></div>
+     <button class="btn btn-pink mt-4" onclick="resetProgress()">🔄 Làm lại từ đầu</button>
+    </div>
+   </section>
+  </main>
+
+  <!-- FAB -->
+  <div class="nav-fab" id="nav-fab-container">
+   <button class="btn btn-primary shadow-lg" id="nav-fab-toggle" onclick="toggleNavMenu()" style="border-radius:99px;width:60px;height:60px;padding:0;display:flex;align-items:center;justify-content:center;z-index:101;background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end))">
+    <i data-lucide="menu" style="width:28px;height:28px"></i>
+   </button>
+   <div id="nav-menu" class="hidden fixed bottom-20 right-6 rounded-xl shadow-xl p-3 space-y-2" style="z-index:100;background:var(--card);min-width:200px;border:1px solid rgba(236,72,153,0.1)">
+    <button class="w-full text-left px-3 py-2 rounded-lg hover:bg-opacity-20 transition-colors flex items-center gap-2" onclick="showSection('sec-home');toggleNavMenu()" style="border-radius:12px;background:var(--primary-light)">
+     <i data-lucide="home" style="width:18px;height:18px;color:var(--pink)"></i>
+     <span style="font-weight:500">Trang Chủ</span>
+    </button>
+    <button class="w-full text-left px-3 py-2 rounded-lg hover:bg-opacity-20 transition-colors flex items-center gap-2" onclick="showSection('sec-vocab');toggleNavMenu()" style="border-radius:12px">
+     <i data-lucide="book" style="width:18px;height:18px;color:var(--pink)"></i>
+     <span style="font-weight:500">Từ Vựng</span>
+    </button>
+    <button class="w-full text-left px-3 py-2 rounded-lg hover:bg-opacity-20 transition-colors flex items-center gap-2" onclick="showSection('sec-exercises');toggleNavMenu()" style="border-radius:12px">
+     <i data-lucide="play-circle" style="width:18px;height:18px;color:var(--pink)"></i>
+     <span style="font-weight:500">Luyện Tập</span>
+    </button>
+    <button class="w-full text-left px-3 py-2 rounded-lg hover:bg-opacity-20 transition-colors flex items-center gap-2" onclick="showSection('sec-listening');toggleNavMenu()" style="border-radius:12px">
+     <i data-lucide="headphones" style="width:18px;height:18px;color:var(--pink)"></i>
+     <span style="font-weight:500">Luyện Nghe</span>
+    </button>
+    <button class="w-full text-left px-3 py-2 rounded-lg hover:bg-opacity-20 transition-colors flex items-center gap-2" onclick="showSection('sec-writing');toggleNavMenu()" style="border-radius:12px">
+     <i data-lucide="pen-tool" style="width:18px;height:18px;color:var(--pink)"></i>
+     <span style="font-weight:500">Luyện Viết</span>
+    </button>
+    <button class="w-full text-left px-3 py-2 rounded-lg hover:bg-opacity-20 transition-colors flex items-center gap-2" onclick="showSection('sec-test');toggleNavMenu()" style="border-radius:12px">
+     <i data-lucide="trophy" style="width:18px;height:18px;color:var(--pink)"></i>
+     <span style="font-weight:500">Thành Tích</span>
+    </button>
+   </div>
+  </div>
+
+  <script>
+// === VOCAB DATA (Traffic theme) ===
+const VOCAB=[
+{hanzi:'事故',pinyin:'shìgù',meaning:'tai nạn'},
+{hanzi:'交通',pinyin:'jiāotōng',meaning:'giao thông'},
+{hanzi:'规则',pinyin:'guīzé',meaning:'quy tắc'},
+{hanzi:'遵守',pinyin:'zūnshǒu',meaning:'tuân thủ'},
+{hanzi:'闯红灯',pinyin:'chuǎng hóngdēng',meaning:'vượt đèn đỏ'},
+{hanzi:'安全帽',pinyin:'ānquánmào',meaning:'mũ bảo hiểm'},
+{hanzi:'戴',pinyin:'dài',meaning:'đội (mũ)'},
+{hanzi:'喝酒',pinyin:'hējiǔ',meaning:'uống rượu'},
+{hanzi:'司机',pinyin:'sījī',meaning:'tài xế'},
+{hanzi:'马路',pinyin:'mǎlù',meaning:'đường phố'},
+{hanzi:'堵车',pinyin:'dǔchē',meaning:'kẹt xe'},
+{hanzi:'拥挤',pinyin:'yōngjǐ',meaning:'chen chúc, chật chội'},
+{hanzi:'迟到',pinyin:'chídào',meaning:'đến muộn, trễ'},
+{hanzi:'赶快',pinyin:'gǎnkuài',meaning:'nhanh chóng, mau lên'},
+{hanzi:'保证',pinyin:'bǎozhèng',meaning:'đảm bảo'},
+{hanzi:'主要原因',pinyin:'zhǔyào yuányīn',meaning:'nguyên nhân chính'},
+{hanzi:'引起',pinyin:'yǐnqǐ',meaning:'gây ra, dẫn đến'},
+{hanzi:'造成',pinyin:'zàochéng',meaning:'gây ra (hậu quả)'},
+{hanzi:'损失',pinyin:'sǔnshī',meaning:'thiệt hại, tổn thất'},
+{hanzi:'文明',pinyin:'wénmíng',meaning:'văn minh'},
+{hanzi:'行人',pinyin:'xíngrén',meaning:'người đi bộ'},
+{hanzi:'自行车',pinyin:'zìxíngchē',meaning:'xe đạp'},
+{hanzi:'摩托车',pinyin:'mótuōchē',meaning:'xe máy'},
+{hanzi:'公共汽车',pinyin:'gōnggòng qìchē',meaning:'xe buýt'},
+{hanzi:'地铁',pinyin:'dìtiě',meaning:'tàu điện ngầm'}
+];
+
+// Bài 1
+const B1_WORDS=['交通','遵守','司机','喝酒','摩托车','安全帽','拥挤','堵车','保证','引起','造成','损失','迟到','行人','赶快','文明','闯红灯','地铁'];
+const B1_SENTENCES=[
+{text:'昨天在十字路口发生了一起严重的________事故。',answer:'交通'},
+{text:'每个人都应该________交通规则，这样才安全。',answer:'遵守'},
+{text:'很多________因为________和超速驾驶，所以导致了事故。',answer:['司机','喝酒']},
+{text:'骑________的时候一定要戴________。',answer:['摩托车','安全帽']},
+{text:'早上七点到八点是高峰期，路上特别________，常常________。',answer:['拥挤','堵车']},
+{text:'我________你，这次我一定会准时到达。',answer:'保证'},
+{text:'乱扔垃圾会________环境污染。',answer:'引起'},
+{text:'台风给沿海地区________了很大的________。',answer:['造成','损失']},
+{text:'为了不________，我每天六点就起床了。',answer:'迟到'},
+{text:'________的人应该走斑马线，不能随便过马路。',answer:'行人'},
+{text:'快下雨了，我们________走吧！',answer:'赶快'},
+{text:'在越南，很多人喜欢骑________上班，因为比较方便。',answer:'摩托车'},
+{text:'如果不想遇到________，最好坐________或者提早出门。',answer:['堵车','地铁']},
+{text:'________的人不应该________，因为那会危害自己和他人的安全。',answer:['文明','闯红灯']}
+];
+
+// Bài 2 - ĐÃ SỬA: thêm 了 và 的
+const B2_DATA=[
+{words:['昨天','发生','了','十字路口','一起','交通事故','严重','在'],answer:'昨天在十字路口发生了一起严重的交通事故。'},
+{words:['应该','我们','交通规则','遵守','为了','安全','自己的'],answer:'为了自己的安全，我们应该遵守交通规则。'},
+{words:['因为','喝酒','司机','所以','引起','了','事故','这个'],answer:'因为这个司机喝酒，所以引起了事故。'},
+{words:['路上','很','今天','拥挤','我','差点儿','迟到','了'],answer:'今天路上很拥挤，我差点儿迟到了。'},
+{words:['不戴','是','的','安全帽','原因','交通事故','主要','之一'],answer:'不戴安全帽是交通事故的主要原因之一。'},
+{words:['文明','应该','的','人','交通规则','遵守'],answer:'文明的人应该遵守交通规则。'},
+{words:['为了','迟到','不','我们','出门','要','早点'],answer:'为了不迟到，我们要早点出门。'}
+];
+
+// Bài 5 dialogue
+const B5_LINES=[
+{speaker:'A',text:'今天早上我差点儿迟到了！'},
+{speaker:'B',input:true,hint:'怎么回事？你今天出门太晚了吗？'},
+{speaker:'A',text:'路上太堵了，我在公交车上等了快四十分钟。'},
+{speaker:'B',input:true,hint:'天哪！那你后来几点才到？'},
+{speaker:'A',text:'听说是因为前面发生了一起交通事故。'},
+{speaker:'B',input:true,hint:'事故严重吗？有人受伤吗？'},
+{speaker:'A',text:'是啊！听说那辆摩托车闯红灯，结果被一辆汽车撞了。'},
+{speaker:'B',input:true,hint:'真是太危险了！以后我们真的要注意安全。'},
+{speaker:'A',text:'对！我觉得大家应该更认真地遵守交通规则。'},
+{speaker:'B',input:true,hint:'没错，遵守交通规则是每个人的责任。'}
+];
+
+// Bài 6
+const B6_DATA=[
+{source:'Hôm qua ở trung tâm thành phố xảy ra một vụ tai nạn giao thông nghiêm trọng, gây ra nhiều thiệt hại.',answer:'昨天在市中心发生了一起严重的交通事故，造成了很多损失。'},
+{source:'Nguyên nhân chính gây tai nạn giao thông ở Việt Nam là tài xế uống rượu và không đội mũ bảo hiểm.',answer:'越南交通事故的主要原因是司机喝酒和不戴安全帽。'},
+{source:'Nếu mỗi người chúng ta đều tuân thủ quy tắc giao thông, giao thông sẽ trở nên an toàn hơn.',answer:'如果我们每个人都遵守交通规则，交通就会变得更安全。'},
+{source:'Sáng nay vì đường quá đông đúc, tôi suýt bị trễ.',answer:'今天早上因为路上太拥挤，我差点儿迟到了。'},
+{source:'Người văn minh nên tuân thủ quy tắc giao thông, cũng phải tôn trọng người đi bộ và các tài xế khác.',answer:'文明的人应该遵守交通规则，也要尊重行人和其他的司机。'}
+];
+
+// Listening
+const LISTEN_TEXT='去年九月的一天，我像往常一样骑摩托车去上班。那天早上天气很好，所以我骑得比平时快了一些。当我骑到阮文追街和黎利路的交叉口时，突然有一辆闯红灯的汽车从右边冲了出来。我来不及刹车，一下子撞上了那辆汽车的车门。我整个人都飞了出去，重重地摔在地上，头盔也裂开了。幸好我戴了头盔，不然我的头部肯定会受重伤。路过的人马上帮我叫了救护车，并把我送到了医院。医生检查后告诉我，我的左手骨折了，需要休息两个月。那辆汽车的司机后来承认，他当时正在打电话，所以没有注意到红灯。这次事故让我明白了一个道理：无论多忙、多着急，开车和骑车的时候绝对不能分心。现在我已经完全康复了，但是我再也不敢骑快车或者闯红灯了。我保证以后一定会严格遵守交通规则，因为生命比什么都重要。';
+
+const LISTEN_11=[
+{text:'去年________的某一天，我像________一样骑摩托车去上班。',answers:['九月','往常']},
+{text:'那天早上________很好，所以我骑得比平时________了一些。',answers:['天气','快']},
+{text:'有一辆汽车从右边________红灯冲了出来，我来不及________。',answers:['闯','刹车']},
+{text:'我整个人________了出去，________在地上，头盔也________了。',answers:['飞','摔','裂开']},
+{text:'幸好我戴了________，不然我的头部一定会受________。',answers:['头盔','重伤']},
+{text:'路过的行人马上帮我叫了________车，把我送到________。',answers:['救护','医院']},
+{text:'医生说我的________手________了，需要休息两个月。',answers:['左','骨折']},
+{text:'那个司机当时正在________电话，所以没有注意到红灯。',answers:['打']},
+{text:'这次事故让我明白了：开车时绝对不能________。',answers:['分心']},
+{text:'我________以后一定会严格遵守交通规则。',answers:['保证']}
+];
+
+const LISTEN_12=[
+{q:'事故发生在今年九月。',answer:false},
+{q:'那天早上下大雨，所以路很滑。',answer:false},
+{q:'作者骑摩托车骑得比平时快。',answer:true},
+{q:'一辆汽车从左边闯红灯冲出来。',answer:false},
+{q:'作者撞上了汽车的车门。',answer:true},
+{q:'作者没有戴头盔。',answer:false},
+{q:'作者的腿部受了重伤。',answer:false},
+{q:'那个司机当时正在打电话。',answer:true},
+{q:'作者现在不敢再开快车了。',answer:true},
+{q:'作者觉得生命比什么都重要。',answer:true}
+];
+
+const LISTEN_13=[
+{q:'事故发生在什么时候？那天天气怎么样？',answer:'事故发生在去年九月的某一天，那天早上天气很好。'},
+{q:'事故是怎么发生的？',answer:'作者骑摩托车骑到交叉口的时候，有一辆汽车闯红灯冲了出来，作者来不及刹车，撞上了那辆汽车。'},
+{q:'作者为什么没有受重伤？',answer:'因为作者戴了头盔，所以头部没有受重伤。'},
+{q:'事故的原因是什么？',answer:'事故的原因是那个汽车司机当时正在打电话，没有注意到红灯。'},
+{q:'这次事故让作者明白了什么道理？',answer:'这次事故让作者明白了，开车和骑车的时候绝对不能分心，生命比什么都重要。'}
+];
+
+// === STATE ===
+let score=0,currentCard=0,flipped=false,darkMode=false;
+let completedExercises={};
+let speechSynth=window.speechSynthesis;
+let audioPlaying=false,audioSpeed=1;
+let dataRecords=[];
+
+// === INIT ===
+document.addEventListener('DOMContentLoaded',()=>{
+  lucide.createIcons();
+  updateScore();
+  updateBadges();
+  renderFlashcard();
+  document.getElementById('audio-text').textContent=LISTEN_TEXT;
+});
+
+document.getElementById('theme-toggle').addEventListener('click',()=>{
+  darkMode=!darkMode;
+  if(darkMode)document.body.setAttribute('data-theme','dark');
+  else document.body.removeAttribute('data-theme');
+});
+
+function toggleNavMenu(){
+  const menu=document.getElementById('nav-menu');
+  menu.classList.toggle('hidden');
+}
+
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='sec-test')renderTestSummary();
+}
+
+// === SCORE ===
+function addScore(pts){
+  score+=pts;
+  updateScore();
+  updateBadges();
+  if(pts>0)fireConfetti();
+}
+
+function updateScore(){
+  document.getElementById('score-display').textContent=score;
+  document.getElementById('total-score-display').textContent=score;
+  const pct=Math.min(100,Math.round(score/400*100));
+  document.getElementById('global-progress').style.width=pct+'%';
+  document.getElementById('progress-text').textContent=pct+'%';
+}
+
+function updateBadges(){
+  let html='';
+  const badges=[];
+  if(score>=50)badges.push({icon:'🌱',label:'Người mới',color:'#10b981'});
+  if(score>=100)badges.push({icon:'🥉',label:'Đồng',color:'#92400e'});
+  if(score>=200)badges.push({icon:'🥈',label:'Bạc',color:'#374151'});
+  if(score>=300)badges.push({icon:'🥇',label:'Vàng',color:'#d97706'});
+  if(score>=400)badges.push({icon:'👑',label:'Bậc thầy',color:'#be185d'});
+  if(score>=500)badges.push({icon:'🌟',label:'Ngôi sao',color:'#7c3aed'});
+  
+  badges.forEach(b=>{
+    html+=`<span class="badge" style="background:${b.color}15;color:${b.color};border-color:${b.color}30">${b.icon} ${b.label}</span>`;
+  });
+  
+  if(badges.length===0){
+    html=`<span class="badge" style="background:#fce7f3;color:#ec4899">💪 Hãy cố gắng nhé!</span>`;
+  }
+  
+  document.getElementById('badges-display').innerHTML=html;
+  document.getElementById('test-badges').innerHTML=html;
+}
+
+function fireConfetti(){
+  const colors=['#f472b6','#ec4899','#8b5cf6','#f59e0b','#10b981','#3b82f6','#ef4444'];
+  for(let i=0;i<40;i++){
+    const el=document.createElement('div');
+    el.className='confetti-piece';
+    el.style.left=Math.random()*100+'vw';
+    el.style.background=colors[Math.floor(Math.random()*colors.length)];
+    el.style.width=(6+Math.random()*8)+'px';
+    el.style.height=(6+Math.random()*8)+'px';
+    el.style.borderRadius=Math.random()>0.5?'50%':'2px';
+    el.style.animationDuration=(2+Math.random()*2)+'s';
+    el.style.animationDelay=(Math.random()*1)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),4000);
+  }
+}
+
+// === TTS ===
+function speakWord(){speakChinese(VOCAB[currentCard].hanzi);}
+function speakChinese(text){
+  if(speechSynth.speaking)speechSynth.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='zh-CN';
+  u.rate=0.8;
+  speechSynth.speak(u);
+}
+
+// === FLASHCARDS ===
+function renderFlashcard(){
+  const v=VOCAB[currentCard];
+  document.getElementById('fc-hanzi').textContent=v.hanzi;
+  document.getElementById('fc-pinyin').textContent=v.pinyin;
+  document.getElementById('fc-meaning').textContent=v.meaning;
+  document.getElementById('fc-example').textContent=v.example||'';
+  document.getElementById('fc-counter').textContent=`${currentCard+1}/${VOCAB.length}`;
+  document.getElementById('current-flashcard').classList.remove('flipped');
+  flipped=false;
+}
+function flipCard(){
+  flipped=!flipped;
+  document.getElementById('current-flashcard').classList.toggle('flipped',flipped);
+}
+function nextCard(){
+  if(currentCard<VOCAB.length-1){
+    currentCard++;
+    renderFlashcard();
+  }
+}
+function prevCard(){
+  if(currentCard>0){
+    currentCard--;
+    renderFlashcard();
+  }
+}
+
+// === EXERCISES ===
+function showExercise(num){
+  const c=document.getElementById('exercise-content');
+  switch(num){
+    case 1:renderExercise1(c);break;
+    case 2:renderExercise2(c);break;
+    case 3:renderExercise3(c);break;
+    case 4:renderExercise5(c);break;
+    case 5:renderExercise6(c);break;
+  }
+}
+
+let touchDragEl=null;
+
+function renderExercise1(c){
+  let wordBank=shuffleArray([...B1_WORDS]);
+  let html=`<div class="card"><h3 class="font-bold text-lg mb-4" style="color:var(--pink)">🌸 Bài 1: Điền từ thích hợp</h3><p class="text-sm mb-3" style="color:var(--text-muted)">💡 Nhấn từ rồi nhấn vào ô trống để điền</p>`;
+  html+=`<div id="b1-bank" class="flex flex-wrap gap-2 mb-6 p-3 rounded-xl" style="background:var(--primary-light);border:2px dashed rgba(236,72,153,0.2)">${wordBank.map((w,i)=>`<span class="drag-item" data-word="${w}" id="b1w${i}">${w}</span>`).join('')}</div>`;
+  html+=`<div id="b1-questions" class="space-y-4">`;
+  B1_SENTENCES.forEach((s,i)=>{
+    let t=s.text.replace(/________/g,()=>`<span class="drop-zone" data-q="${i}"></span>`);
+    html+=`<p class="text-lg leading-relaxed">${i+1}. ${t}</p>`;
+  });
+  html+=`</div><div class="flex flex-wrap gap-3 mt-6"><button class="btn btn-primary" onclick="checkB1()">✅ Kiểm tra</button><button class="btn btn-outline" onclick="showB1Answer()">💡 Đáp án</button><button class="btn btn-outline" onclick="renderExercise1(document.getElementById('exercise-content'))">🔄 Làm lại</button></div><div id="b1-result" class="mt-4"></div></div>`;
+  c.innerHTML=html;
+}
+
+document.addEventListener('click',function(e){
+  if(e.target.classList.contains('drag-item')&&e.target.style.opacity!=='0.3'){
+    document.querySelectorAll('.drag-item').forEach(d=>d.style.outline='none');
+    touchDragEl=e.target;
+    e.target.style.outline='3px solid var(--pink)';
+  }else if(touchDragEl&&e.target.classList.contains('drop-zone')){
+    e.target.textContent=touchDragEl.dataset.word;
+    e.target.dataset.filled=touchDragEl.dataset.word;
+    e.target.classList.add('filled');
+    touchDragEl.style.opacity='0.3';
+    touchDragEl.style.outline='none';
+    touchDragEl=null;
+  }
+});
+
+function checkB1(){
+  let correct=0,total=0;
+  document.querySelectorAll('#b1-questions .drop-zone').forEach(z=>{
+    const qi=parseInt(z.dataset.q);
+    const ans=B1_SENTENCES[qi].answer;
+    const answers=Array.isArray(ans)?ans:[ans];
+    const siblings=[...document.querySelectorAll(`[data-q="${qi}"]`)];
+    const idx=siblings.indexOf(z);
+    total++;
+    if(z.dataset.filled===(answers[idx]||answers[0])){
+      z.classList.add('correct');
+      correct++;
+      addScore(5);
+    }else{
+      z.classList.add('wrong');
+    }
+  });
+  document.getElementById('b1-result').innerHTML=`<p class="font-bold" style="color:${correct===total?'#10b981':'var(--pink)'}">${correct===total?'🎉 Hoàn hảo! ':''}Kết quả: ${correct}/${total} ✅</p>`;
+  if(correct===total)fireConfetti();
+  markCompleted('b1',correct,total);
+}
+
+function showB1Answer(){
+  document.querySelectorAll('#b1-questions .drop-zone').forEach(z=>{
+    const qi=parseInt(z.dataset.q);
+    const ans=B1_SENTENCES[qi].answer;
+    const answers=Array.isArray(ans)?ans:[ans];
+    const siblings=[...document.querySelectorAll(`[data-q="${qi}"]`)];
+    const idx=siblings.indexOf(z);
+    z.textContent=answers[idx]||answers[0];
+    z.classList.add('correct');
+  });
+}
+
+// Bài 2 - ĐÃ SỬA
+function renderExercise2(c){
+  let html=`<div class="card"><h3 class="font-bold text-lg mb-4" style="color:var(--pink)">🌸 Bài 2: Sắp xếp thành câu</h3><p class="text-sm mb-3" style="color:var(--text-muted)">💡 Nhấn từ để đưa vào ô, nhấn từ trong ô để bỏ ra</p><div class="space-y-6" id="b2-container">`;
+  B2_DATA.forEach((item,i)=>{
+    const shuffled=shuffleArray([...item.words]);
+    html+=`<div class="p-4 rounded-xl" style="background:var(--primary-light);border:1px solid rgba(236,72,153,0.1)"><p class="text-sm mb-2 font-semibold">Câu ${i+1}:</p><div class="flex flex-wrap gap-2 mb-2" id="b2-bank-${i}">${shuffled.map(w=>`<span class="word-card" data-word="${w}" onclick="selectWordB2(this,${i})">${w}</span>`).join('')}</div><div class="sentence-slot" id="b2-slot-${i}"></div></div>`;
+  });
+  html+=`</div><div class="flex flex-wrap gap-3 mt-6"><button class="btn btn-primary" onclick="checkB2()">✅ Kiểm tra</button><button class="btn btn-outline" onclick="showB2Answer()">💡 Đáp án</button><button class="btn btn-outline" onclick="renderExercise2(document.getElementById('exercise-content'))">🔄 Làm lại</button></div><div id="b2-result" class="mt-4"></div></div>`;
+  c.innerHTML=html;
+}
+
+function selectWordB2(el,idx){
+  if(el.classList.contains('placed'))return;
+  el.classList.add('placed');
+  const slot=document.getElementById(`b2-slot-${idx}`);
+  const clone=document.createElement('span');
+  clone.className='word-card';
+  clone.textContent=el.dataset.word;
+  clone.onclick=function(){
+    this.remove();
+    el.classList.remove('placed');
+  };
+  slot.appendChild(clone);
+}
+
+function checkB2(){
+  let correct=0;
+  B2_DATA.forEach((item,i)=>{
+    const slot=document.getElementById(`b2-slot-${i}`);
+    const words=[...slot.querySelectorAll('.word-card')].map(w=>w.textContent).join('');
+    const ansClean=item.answer.replace(/[，。、！？]/g,'');
+    if(words===ansClean){
+      slot.style.border='2px solid #10b981';
+      slot.style.background='#d1fae5';
+      correct++;
+      addScore(10);
+    }else{
+      slot.style.border='2px solid #ef4444';
+      slot.style.background='#fee2e2';
+    }
+  });
+  document.getElementById('b2-result').innerHTML=`<p class="font-bold" style="color:${correct===B2_DATA.length?'#10b981':'var(--pink)'}">${correct===B2_DATA.length?'🎉 Hoàn hảo! ':''}Kết quả: ${correct}/${B2_DATA.length} ✅</p>`;
+  if(correct===B2_DATA.length)fireConfetti();
+  markCompleted('b2',correct,B2_DATA.length);
+}
+
+function showB2Answer(){
+  B2_DATA.forEach((item,i)=>{
+    const slot=document.getElementById(`b2-slot-${i}`);
+    slot.innerHTML=`<span class="word-card" style="background:#d1fae5;border-color:#10b981">${item.answer}</span>`;
+  });
+}
+
+// Bài 3
+function renderExercise3(c){
+  const sentences=['发生了交通事故。','他闯红灯了。','我戴了安全帽。','司机喝酒了。','马路很拥挤。'];
+  const hints=['昨天早上在购物中心对面发生了一起交通事故，造成两人受伤。','他因为赶时间，所以在这个十字路口闯了红灯。','为了自己的安全，我每次骑摩托车的时候都戴安全帽。','那个司机因为喝了酒，所以在路上开得很快，结果撞到了一棵树。','今天早上因为下雨，所以马路上特别拥挤，我只好提早出门。'];
+  let html=`<div class="card"><h3 class="font-bold text-lg mb-4" style="color:var(--pink)">🌸 Bài 3: Mở rộng câu</h3><p class="text-sm mb-4" style="color:var(--text-muted)">💡 Thêm thời gian, địa điểm, nguyên nhân hoặc kết quả</p><div class="space-y-4">`;
+  sentences.forEach((s,i)=>{
+    html+=`<div class="p-3 rounded-xl" style="background:var(--primary-light);border:1px solid rgba(236,72,153,0.1)"><p class="font-semibold han text-lg">${s}</p><textarea id="b3-${i}" placeholder="Mở rộng câu..." class="mt-2" rows="2"></textarea><div id="b3-hint-${i}" class="hidden mt-1 text-sm p-2 rounded-xl" style="background:#d1fae5;border:1px solid #10b981"><strong>💡 Gợi ý:</strong> ${hints[i]}</div></div>`;
+  });
+  html+=`</div><div class="flex flex-wrap gap-3 mt-6"><button class="btn btn-primary" onclick="checkB3()">✅ Kiểm tra</button><button class="btn btn-outline" onclick="showB3Hints()">💡 Gợi ý</button></div><div id="b3-result" class="mt-4"></div></div>`;
+  c.innerHTML=html;
+}
+
+function checkB3(){
+  let f=0;
+  for(let i=0;i<5;i++){
+    if(document.getElementById(`b3-${i}`).value.trim().length>=15)f++;
+  }
+  addScore(f*10);
+  document.getElementById('b3-result').innerHTML=`<p class="font-bold" style="color:${f===5?'#10b981':'var(--pink)'}">${f===5?'🎉 Tuyệt vời! ':''}${f}/5 câu đạt yêu cầu (≥15 chữ) ✅</p>`;
+  if(f===5)fireConfetti();
+  markCompleted('b3',f,5);
+}
+
+function showB3Hints(){
+  for(let i=0;i<5;i++)document.getElementById(`b3-hint-${i}`).classList.remove('hidden');
+}
+
+// Bài 5
+function renderExercise5(c){
+  let html=`<div class="card"><h3 class="font-bold text-lg mb-4" style="color:var(--pink)">🌸 Bài 4: Hoàn thành hội thoại</h3><p class="text-sm mb-3" style="color:var(--text-muted)">💡 Điền câu trả lời cho B</p><div class="messenger flex flex-col gap-1">`;
+  let inputIdx=0;
+  B5_LINES.forEach(line=>{
+    if(line.input){
+      html+=`<div class="w-full flex justify-end"><input type="text" id="b5-${inputIdx}" placeholder="B: ..." class="msg msg-right" style="max-width:80%;border:1px solid rgba(255,255,255,0.3);background:var(--pink);color:white;padding:.5rem 1rem"></div>`;
+      inputIdx++;
+    }else{
+      html+=`<div class="msg msg-left"><strong style="color:#7c3aed">${line.speaker}:</strong> ${line.text}</div>`;
+    }
+  });
+  html+=`</div><div class="flex flex-wrap gap-3 mt-6"><button class="btn btn-primary" onclick="checkB5()">✅ Kiểm tra</button><button class="btn btn-outline" onclick="showB5Hints()">💡 Gợi ý</button></div><div id="b5-result" class="mt-4"></div><div id="b5-hints" class="hidden mt-3 card text-sm" style="background:var(--primary-light);border:1px solid rgba(236,72,153,0.2)"></div></div>`;
+  c.innerHTML=html;
+}
+
+function checkB5(){
+  let f=0;
+  for(let i=0;i<5;i++){
+    if(document.getElementById(`b5-${i}`).value.trim().length>3)f++;
+  }
+  addScore(f*10);
+  document.getElementById('b5-result').innerHTML=`<p class="font-bold" style="color:${f===5?'#10b981':'var(--pink)'}">${f===5?'🎉 Hoàn hảo! ':''}${f}/5 câu đã trả lời ✅</p>`;
+  if(f===5)fireConfetti();
+  markCompleted('b5',f,5);
+}
+
+function showB5Hints(){
+  const hints=B5_LINES.filter(l=>l.input).map((l,i)=>`<p><strong style="color:var(--pink)">B${i+1}:</strong> ${l.hint}</p>`).join('');
+  document.getElementById('b5-hints').innerHTML=hints;
+  document.getElementById('b5-hints').classList.remove('hidden');
+}
+
+// Bài 6
+function renderExercise6(c){
+  let html=`<div class="card"><h3 class="font-bold text-lg mb-4" style="color:var(--pink)">🌸 Bài 5: Dịch sang tiếng Trung</h3><div class="space-y-4">`;
+  B6_DATA.forEach((item,i)=>{
+    html+=`<div class="p-3 rounded-xl" style="background:var(--primary-light);border:1px solid rgba(236,72,153,0.1)"><p class="font-semibold mb-2">${i+1}. ${item.source}</p><input type="text" id="b6-${i}" placeholder="Dịch sang tiếng Trung..."><div id="b6-ans-${i}" class="hidden mt-2 text-sm p-2 rounded-xl" style="background:#d1fae5;border:1px solid #10b981"><strong>Đáp án:</strong> <span class="han text-base">${item.answer}</span></div></div>`;
+  });
+  html+=`</div><div class="flex flex-wrap gap-3 mt-6"><button class="btn btn-primary" onclick="checkB6()">✅ Kiểm tra</button><button class="btn btn-outline" onclick="showB6Answer()">💡 Đáp án</button></div><div id="b6-result" class="mt-4"></div></div>`;
+  c.innerHTML=html;
+}
+
+function checkB6(){
+  let correct=0;
+  B6_DATA.forEach((item,i)=>{
+    const v=document.getElementById(`b6-${i}`).value.trim().replace(/[，。！？、]/g,'');
+    const ans=item.answer.replace(/[，。！？、]/g,'');
+    if(v===ans){
+      correct++;
+      addScore(10);
+      document.getElementById(`b6-${i}`).style.borderColor='#10b981';
+    }else{
+      document.getElementById(`b6-${i}`).style.borderColor='#ef4444';
+    }
+  });
+  document.getElementById('b6-result').innerHTML=`<p class="font-bold" style="color:${correct===B6_DATA.length?'#10b981':'var(--pink)'}">${correct===B6_DATA.length?'🎉 Hoàn hảo! ':''}Kết quả: ${correct}/${B6_DATA.length} ✅</p>`;
+  if(correct===B6_DATA.length)fireConfetti();
+  markCompleted('b6',correct,B6_DATA.length);
+}
+
+function showB6Answer(){
+  B6_DATA.forEach((_,i)=>document.getElementById(`b6-ans-${i}`).classList.remove('hidden'));
+}
+
+// === LISTENING ===
+function toggleAudio(){
+  if(audioPlaying){
+    speechSynth.cancel();
+    audioPlaying=false;
+    document.getElementById('audio-play-btn').innerHTML='<i data-lucide="play" style="width:20px;height:20px"></i> Nghe';
+    lucide.createIcons();
+  }else{
+    const u=new SpeechSynthesisUtterance(LISTEN_TEXT);
+    u.lang='zh-CN';
+    u.rate=audioSpeed*0.8;
+    u.onend=()=>{
+      audioPlaying=false;
+      document.getElementById('audio-play-btn').innerHTML='<i data-lucide="play" style="width:20px;height:20px"></i> Nghe';
+      lucide.createIcons();
+    };
+    speechSynth.speak(u);
+    audioPlaying=true;
+    document.getElementById('audio-play-btn').innerHTML='<i data-lucide="pause" style="width:20px;height:20px"></i> Dừng';
+    lucide.createIcons();
+  }
+}
+
+function replayAudio(){
+  speechSynth.cancel();
+  audioPlaying=false;
+  toggleAudio();
+}
+
+function setSpeed(s){
+  audioSpeed=s;
+  document.querySelectorAll('.speed-btn').forEach(b=>b.classList.toggle('active',parseFloat(b.dataset.speed)===s));
+}
+
+function showListenEx(num){
+  const c=document.getElementById('listen-exercise-content');
+  if(num===1)renderListen11(c);
+  else if(num===2)renderListen12(c);
+  else renderListen13(c);
+}
+
+function renderListen11(c){
+  let html=`<div class="card"><h3 class="font-bold mb-4" style="color:var(--pink)">🎧 Nghe và điền từ</h3><div class="space-y-3">`;
+  LISTEN_11.forEach((item,i)=>{
+    let t=item.text,idx=0;
+    t=t.replace(/________/g,()=>`<input type="text" id="l11-${i}-${idx}" style="width:80px;display:inline;padding:4px 8px;border-radius:8px;border:2px solid #d1d5db;margin:0 2px" data-answer="${item.answers[idx++]||''}">`);
+    html+=`<p class="text-lg leading-loose">${i+1}. ${t}</p>`;
+  });
+  html+=`</div><div class="flex flex-wrap gap-3 mt-6"><button class="btn btn-primary" onclick="checkL11()">✅ Kiểm tra</button><button class="btn btn-outline" onclick="showL11Ans()">💡 Đáp án</button></div><div id="l11-result" class="mt-4"></div></div>`;
+  c.innerHTML=html;
+}
+
+function checkL11(){
+  let correct=0,total=0;
+  LISTEN_11.forEach((item,i)=>{
+    item.answers.forEach((ans,j)=>{
+      total++;
+      const el=document.getElementById(`l11-${i}-${j}`);
+      if(el&&el.value.trim()===ans){
+        el.style.borderColor='#10b981';
+        el.style.background='#d1fae5';
+        correct++;
+        addScore(5);
+      }else if(el){
+        el.style.borderColor='#ef4444';
+        el.style.background='#fee2e2';
+      }
+    });
+  });
+  document.getElementById('l11-result').innerHTML=`<p class="font-bold" style="color:${correct===total?'#10b981':'var(--pink)'}">${correct===total?'🎉 Hoàn hảo! ':''}${correct}/${total} ✅</p>`;
+  if(correct===total)fireConfetti();
+  markCompleted('l11',correct,total);
+}
+
+function showL11Ans(){
+  LISTEN_11.forEach((item,i)=>{
+    item.answers.forEach((ans,j)=>{
+      const el=document.getElementById(`l11-${i}-${j}`);
+      if(el){
+        el.value=ans;
+        el.style.borderColor='#10b981';
+        el.style.background='#d1fae5';
+      }
+    });
+  });
+}
+
+function renderListen12(c){
+  let html=`<div class="card"><h3 class="font-bold mb-4" style="color:var(--pink)">🎧 Đúng hay Sai?</h3><div class="space-y-4">`;
+  LISTEN_12.forEach((item,i)=>{
+    html+=`<div class="p-3 rounded-xl" style="background:var(--primary-light);border:1px solid rgba(236,72,153,0.1)"><p class="han text-base mb-2">${i+1}. ${item.q}</p><div class="flex gap-4"><label class="flex items-center gap-2 cursor-pointer hover:scale-105 transition-transform"><input type="radio" name="l12-${i}" value="true"> <span style="color:#10b981">⭕ 对</span></label><label class="flex items-center gap-2 cursor-pointer hover:scale-105 transition-transform"><input type="radio" name="l12-${i}" value="false"> <span style="color:#ef4444">❌ 错</span></label></div></div>`;
+  });
+  html+=`</div><div class="flex flex-wrap gap-3 mt-6"><button class="btn btn-primary" onclick="checkL12()">✅ Kiểm tra</button><button class="btn btn-outline" onclick="showL12Ans()">💡 Đáp án</button></div><div id="l12-result" class="mt-4"></div></div>`;
+  c.innerHTML=html;
+}
+
+function checkL12(){
+  let correct=0;
+  LISTEN_12.forEach((item,i)=>{
+    const sel=document.querySelector(`input[name="l12-${i}"]:checked`);
+    if(sel&&(sel.value==='true')===item.answer){
+      correct++;
+      addScore(5);
+    }
+  });
+  document.getElementById('l12-result').innerHTML=`<p class="font-bold" style="color:${correct===LISTEN_12.length?'#10b981':'var(--pink)'}">${correct===LISTEN_12.length?'🎉 Hoàn hảo! ':''}${correct}/${LISTEN_12.length} ✅</p>`;
+  if(correct===LISTEN_12.length)fireConfetti();
+  markCompleted('l12',correct,LISTEN_12.length);
+}
+
+function showL12Ans(){
+  LISTEN_12.forEach((item,i)=>{
+    document.querySelectorAll(`input[name="l12-${i}"]`).forEach(r=>{
+      if((r.value==='true')===item.answer){
+        r.parentElement.style.background='#d1fae5';
+        r.parentElement.style.borderRadius='8px';
+        r.parentElement.style.padding='4px 8px';
+      }
+    });
+  });
+}
+
+function renderListen13(c){
+  let html=`<div class="card"><h3 class="font-bold mb-4" style="color:var(--pink)">🎧 Trả lời câu hỏi</h3><div class="space-y-4">`;
+  LISTEN_13.forEach((item,i)=>{
+    html+=`<div class="p-3 rounded-xl" style="background:var(--primary-light);border:1px solid rgba(236,72,153,0.1)"><p class="han text-base font-semibold">${i+1}. ${item.q}</p><textarea id="l13-${i}" placeholder="Trả lời..." rows="2" class="mt-2"></textarea><div id="l13-ans-${i}" class="hidden mt-1 text-sm p-2 rounded-xl" style="background:#d1fae5;border:1px solid #10b981"><strong>💡 Gợi ý:</strong> ${item.answer}</div></div>`;
+  });
+  html+=`</div><div class="flex flex-wrap gap-3 mt-6"><button class="btn btn-primary" onclick="checkL13()">✅ Kiểm tra</button><button class="btn btn-outline" onclick="showL13Ans()">💡 Đáp án</button></div><div id="l13-result" class="mt-4"></div></div>`;
+  c.innerHTML=html;
+}
+
+function checkL13(){
+  let f=0;
+  for(let i=0;i<5;i++){
+    if(document.getElementById(`l13-${i}`).value.trim().length>5)f++;
+  }
+  addScore(f*10);
+  document.getElementById('l13-result').innerHTML=`<p class="font-bold" style="color:${f===5?'#10b981':'var(--pink)'}">${f===5?'🎉 Tuyệt vời! ':''}${f}/5 câu đã trả lời ✅</p>`;
+  if(f===5)fireConfetti();
+  markCompleted('l13',f,5);
+}
+
+function showL13Ans(){
+  for(let i=0;i<5;i++)document.getElementById(`l13-ans-${i}`).classList.remove('hidden');
+}
+
+// === WRITING ===
+function countWriting(){
+  const text=document.getElementById('writing-area').value;
+  const hanziCount=(text.match(/[\u4e00-\u9fff]/g)||[]).length;
+  const sentences=text.split(/[。！？]/).filter(s=>s.trim().length>0).length;
+  document.getElementById('w-sentences').textContent=sentences;
+  document.getElementById('w-hanzi').textContent=hanziCount;
+  const used=VOCAB.filter(v=>text.includes(v.hanzi));
+  document.getElementById('w-vocab').textContent=used.length;
+  document.getElementById('w-vocab-list').innerHTML=used.map(v=>`<span class="badge" style="background:var(--primary-light);color:var(--pink)">${v.hanzi}</span>`).join(' ');
+}
+
+function checkWriting(){
+  const text=document.getElementById('writing-area').value;
+  const hanziCount=(text.match(/[\u4e00-\u9fff]/g)||[]).length;
+  const sentences=text.split(/[。！？]/).filter(s=>s.trim().length>0).length;
+  const used=VOCAB.filter(v=>text.includes(v.hanzi));
+  const fb=document.getElementById('writing-feedback');
+  fb.classList.remove('hidden');
+  let msgs=[];
+  let allGood=true;
+  
+  if(sentences>=5){
+    msgs.push('✅ Đủ số câu (≥5)');
+  }else{
+    msgs.push(`❌ Cần thêm ${5-sentences} câu nữa`);
+    allGood=false;
+  }
+  
+  if(used.length>=6){
+    msgs.push('✅ Đủ từ vựng (≥6)');
+  }else{
+    msgs.push(`❌ Cần thêm ${6-used.length} từ vựng nữa`);
+    allGood=false;
+  }
+  
+  if(hanziCount>=30){
+    msgs.push('✅ Đủ chữ Hán');
+  }else{
+    msgs.push('❌ Viết thêm nội dung');
+    allGood=false;
+  }
+  
+  fb.innerHTML=msgs.join('<br>');
+  if(allGood){
+    addScore(50);
+    fireConfetti();
+    fb.innerHTML += '<br>🎉 <strong>Tuyệt vời! Bạn đã hoàn thành xuất sắc!</strong>';
+  }else{
+    fb.innerHTML += '<br>💪 <strong>Cố lên nhé, bạn gần hoàn thành rồi!</strong>';
+  }
+  markCompleted('b7',allGood?1:0,1);
+}
+
+// === TEST ===
+function renderTestSummary(){
+  const stats=document.getElementById('test-stats');
+  const entries=Object.entries(completedExercises);
+  if(entries.length===0){
+    stats.innerHTML='<p style="color:var(--text-muted)">🌸 Chưa hoàn thành bài tập nào. Hãy bắt đầu học nhé!</p>';
+    return;
+  }
+  let html='<h3 class="font-bold mb-2" style="color:var(--pink)">📊 Kết quả chi tiết:</h3><div class="space-y-2">';
+  const labels={
+    'b1':'Bài 1 - Điền từ',
+    'b2':'Bài 2 - Sắp xếp',
+    'b3':'Bài 3 - Mở rộng',
+    'b5':'Bài 4 - Hội thoại',
+    'b6':'Bài 5 - Dịch',
+    'b7':'Bài viết',
+    'l11':'Nghe - Điền từ',
+    'l12':'Nghe - Đ/S',
+    'l13':'Nghe - TL'
+  };
+  let totalScore=0,totalMax=0;
+  entries.forEach(([k,v])=>{
+    const pct=Math.round(v.score/v.total*100);
+    const label=labels[k]||k.toUpperCase();
+    totalScore+=v.score;
+    totalMax+=v.total;
+    html+=`<div class="flex justify-between items-center p-2 rounded-lg" style="background:var(--primary-light);border:1px solid rgba(236,72,153,0.1)"><span class="font-medium">${label}</span><div class="flex items-center gap-2"><div class="progress-bar" style="width:80px;height:6px"><div class="progress-fill" style="width:${pct}%"></div></div><span class="text-sm font-medium" style="color:${pct>=80?'#10b981':'var(--pink)'}">${pct}%</span></div></div>`;
+  });
+  const overall=Math.round(totalScore/totalMax*100);
+  html+=`<div class="mt-3 p-3 rounded-xl text-center" style="background:linear-gradient(135deg,var(--primary-light),#fdf2f8);border:1px solid rgba(236,72,153,0.2)"><strong style="color:var(--pink)">Tổng quan: ${overall}%</strong> ${overall>=80?'🎉 Rất tốt!':'💪 Cố gắng thêm nhé!'}</div>`;
+  html+='</div>';
+  stats.innerHTML=html;
+}
+
+// === UTILS ===
+function shuffleArray(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+function markCompleted(id,s,t){
+  completedExercises[id]={score:s,total:t};
+  saveToDataSdk(id,s,t);
+}
+
+function resetProgress(){
+  if(confirm('Bạn có chắc muốn làm lại từ đầu không?')){
+    score=0;
+    completedExercises={};
+    updateScore();
+    updateBadges();
+    showSection('sec-home');
+    document.querySelectorAll('.drop-zone').forEach(z=>{z.textContent='';z.className='drop-zone';});
+    document.querySelectorAll('.word-card.placed').forEach(w=>w.classList.remove('placed'));
+    document.querySelectorAll('#b2-slot').forEach(s=>s.innerHTML='');
+    document.querySelectorAll('.sentence-slot').forEach(s=>{s.style.border='2px dashed #d1d5db';s.style.background='';});
+    document.querySelectorAll('textarea').forEach(t=>t.value='');
+    document.querySelectorAll('input[type="text"]').forEach(i=>i.value='');
+    document.querySelectorAll('.msg-right input').forEach(i=>i.value='');
+    document.getElementById('writing-feedback').classList.add('hidden');
+    document.getElementById('b1-result').innerHTML='';
+    document.getElementById('b2-result').innerHTML='';
+    document.getElementById('b3-result').innerHTML='';
+    document.getElementById('b5-result').innerHTML='';
+    document.getElementById('b6-result').innerHTML='';
+    document.getElementById('l11-result').innerHTML='';
+    document.getElementById('l12-result').innerHTML='';
+    document.getElementById('l13-result').innerHTML='';
+    fireConfetti();
+  }
+}
+
+// === DATA SDK ===
+async function saveToDataSdk(exerciseId,s,t){
+  if(!window.dataSdk)return;
+  if(dataRecords.length>=999)return;
+  const existing=dataRecords.find(r=>r.exercise_id===exerciseId);
+  if(existing){
+    const updated={...existing,score:s,total:t,completed_at:new Date().toISOString()};
+    await window.dataSdk.update(updated);
+  }else{
+    await window.dataSdk.create({exercise_id:exerciseId,score:s,total:t,completed_at:new Date().toISOString(),wrong_words:''});
+  }
+}
+
+(async()=>{
+  if(!window.dataSdk)return;
+  const handler={onDataChanged(data){
+    dataRecords=data;
+    let totalScore=0;
+    data.forEach(r=>{totalScore+=r.score||0;completedExercises[r.exercise_id]={score:r.score,total:r.total};});
+    score=totalScore;
+    updateScore();
+    updateBadges();
+  }};
+  await window.dataSdk.init(handler);
+})();
+  </script>
+ </body>
+</html>
