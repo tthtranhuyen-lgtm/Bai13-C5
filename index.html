@@ -12,10 +12,8 @@
 [data-theme="dark"]{--bg:#1a1a2e;--card:#16213e;--text:#f1f5f9;--text-muted:#94a3b8;--shadow:0 4px 24px rgba(0,0,0,0.3);--gradient-start:#ec4899;--gradient-end:#6d28d9}
 *{box-sizing:border-box}
 body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);margin:0;min-height:calc(100*min(var(--vh,1vh),1vh));transition:background .3s,color .3s;position:relative;overflow-x:hidden}
-/* Animated background */
 body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;background:radial-gradient(circle at 20% 50%,rgba(244,114,182,0.08) 0%,transparent 50%),radial-gradient(circle at 80% 50%,rgba(139,92,246,0.08) 0%,transparent 50%),radial-gradient(circle at 50% 20%,rgba(236,72,153,0.05) 0%,transparent 40%);animation:bgPulse 8s ease-in-out infinite}
 @keyframes bgPulse{0%,100%{opacity:0.6}50%{opacity:1}}
-/* Floating shapes */
 .floating-shapes{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:-1;overflow:hidden}
 .shape{position:absolute;border-radius:50%;opacity:0.15;animation:floatShape 20s ease-in-out infinite}
 .shape:nth-child(1){width:300px;height:300px;background:radial-gradient(circle,#f472b6,#8b5cf6);top:-50px;left:-100px;animation-delay:0s}
@@ -24,7 +22,6 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;
 .shape:nth-child(4){width:150px;height:150px;background:radial-gradient(circle,#f59e0b,#f472b6);bottom:30%;left:10%;animation-delay:-3s}
 .shape:nth-child(5){width:100px;height:100px;background:radial-gradient(circle,#10b981,#3b82f6);top:15%;right:15%;animation-delay:-10s}
 @keyframes floatShape{0%,100%{transform:translate(0,0) scale(1) rotate(0deg)}25%{transform:translate(30px,-40px) scale(1.1) rotate(90deg)}50%{transform:translate(-20px,30px) scale(0.9) rotate(180deg)}75%{transform:translate(40px,20px) scale(1.05) rotate(270deg)}}
-/* Floating hearts/clouds */
 .floating-emoji{position:fixed;pointer-events:none;z-index:-1;font-size:2rem;opacity:0.1;animation:floatEmoji 25s ease-in-out infinite}
 .floating-emoji:nth-child(1){top:10%;left:5%;animation-delay:0s;font-size:3rem}
 .floating-emoji:nth-child(2){top:20%;right:8%;animation-delay:-5s;font-size:2.5rem}
@@ -90,7 +87,19 @@ input[type="text"]:focus{outline:none;border-color:var(--primary);box-shadow:0 0
 .motivation-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;background:linear-gradient(135deg,#fce7f3,#fdf2f8);border-radius:99px;font-weight:600;border:1px solid rgba(236,72,153,0.2)}
 .motivation-badge .emoji{font-size:1.2rem}
 .level-star{color:#f59e0b;font-size:1.2rem;animation:float 2s ease-in-out infinite}
-@media(max-width:640px){.han{font-size:1.5rem}.flashcard{height:260px;max-width:320px}}
+/* Sound toggle button */
+.sound-toggle{position:fixed;bottom:1.5rem;left:1.5rem;z-index:100;border-radius:99px;width:50px;height:50px;padding:0;display:flex;align-items:center;justify-content:center;background:var(--card);border:2px solid rgba(236,72,153,0.2);box-shadow:var(--shadow);cursor:pointer;transition:all .3s}
+.sound-toggle:hover{transform:scale(1.1);box-shadow:0 4px 20px rgba(236,72,153,0.3)}
+.sound-toggle .sound-wave{display:inline-flex;gap:2px;align-items:center;height:20px}
+.sound-toggle .sound-wave span{display:inline-block;width:3px;background:var(--pink);border-radius:2px;animation:soundWave 0.8s ease-in-out infinite}
+.sound-toggle .sound-wave span:nth-child(1){height:8px;animation-delay:0s}
+.sound-toggle .sound-wave span:nth-child(2){height:14px;animation-delay:0.1s}
+.sound-toggle .sound-wave span:nth-child(3){height:20px;animation-delay:0.2s}
+.sound-toggle .sound-wave span:nth-child(4){height:14px;animation-delay:0.3s}
+.sound-toggle .sound-wave span:nth-child(5){height:8px;animation-delay:0.4s}
+.sound-toggle.muted .sound-wave span{animation:none;height:10px !important;opacity:0.3}
+@keyframes soundWave{0%,100%{transform:scaleY(0.4)}50%{transform:scaleY(1)}}
+@media(max-width:640px){.han{font-size:1.5rem}.flashcard{height:260px;max-width:320px}.sound-toggle{width:44px;height:44px;bottom:1rem;left:1rem}}
   </style>
  </head>
  <body>
@@ -110,6 +119,13 @@ input[type="text"]:focus{outline:none;border-color:var(--primary);box-shadow:0 0
   <div class="floating-emoji">🦋</div>
   <div class="floating-emoji">🌙</div>
   <div class="floating-emoji">⭐</div>
+
+  <!-- Sound toggle button -->
+  <button class="sound-toggle" id="soundToggle" onclick="toggleSound()" title="Bật/Tắt âm thanh">
+   <div class="sound-wave" id="soundWave">
+    <span></span><span></span><span></span><span></span><span></span>
+   </div>
+  </button>
 
   <header class="sticky top-0 z-50 backdrop-blur-md bg-opacity-90" style="background:var(--card);border-bottom:1px solid rgba(236,72,153,0.1)">
    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
@@ -375,6 +391,116 @@ input[type="text"]:focus{outline:none;border-color:var(--primary);box-shadow:0 0
   </div>
 
   <script>
+// === SOUND SYSTEM ===
+let soundEnabled=true;
+let audioCtx=null;
+
+function initAudioContext(){
+  if(!audioCtx){
+    audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  }
+}
+
+function playBeep(freq=800,duration=100,volume=0.3){
+  if(!soundEnabled)return;
+  try{
+    initAudioContext();
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.frequency.value=freq;
+    osc.type='sine';
+    gain.gain.value=volume;
+    gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+duration/1000);
+    osc.start();
+    osc.stop(audioCtx.currentTime+duration/1000);
+  }catch(e){}
+}
+
+function playCorrectSound(){
+  if(!soundEnabled)return;
+  try{
+    initAudioContext();
+    const notes=[523,659,784]; // C5, E5, G5
+    notes.forEach((freq,i)=>{
+      setTimeout(()=>playBeep(freq,150,0.25),i*120);
+    });
+  }catch(e){}
+}
+
+function playWrongSound(){
+  if(!soundEnabled)return;
+  try{
+    initAudioContext();
+    playBeep(300,300,0.25);
+    setTimeout(()=>playBeep(250,300,0.25),200);
+  }catch(e){}
+}
+
+function playSuccessSound(){
+  if(!soundEnabled)return;
+  try{
+    initAudioContext();
+    const notes=[523,587,659,784,880];
+    notes.forEach((freq,i)=>{
+      setTimeout(()=>playBeep(freq,100,0.2),i*100);
+    });
+    setTimeout(()=>playBeep(1047,200,0.25),600);
+  }catch(e){}
+}
+
+function playClickSound(){
+  if(!soundEnabled)return;
+  try{
+    initAudioContext();
+    playBeep(1000,50,0.15);
+  }catch(e){}
+}
+
+function playFlipSound(){
+  if(!soundEnabled)return;
+  try{
+    initAudioContext();
+    playBeep(600,80,0.15);
+    setTimeout(()=>playBeep(800,80,0.15),100);
+  }catch(e){}
+}
+
+function playCelebrationSound(){
+  if(!soundEnabled)return;
+  try{
+    initAudioContext();
+    const melody=[523,523,523,587,659,587,659,784];
+    melody.forEach((freq,i)=>{
+      setTimeout(()=>playBeep(freq,120,0.2),i*150);
+    });
+  }catch(e){}
+}
+
+function playDropSound(){
+  if(!soundEnabled)return;
+  try{
+    initAudioContext();
+    playBeep(400,100,0.2);
+    setTimeout(()=>playBeep(600,80,0.15),80);
+  }catch(e){}
+}
+
+function toggleSound(){
+  soundEnabled=!soundEnabled;
+  const wave=document.getElementById('soundWave');
+  const toggle=document.getElementById('soundToggle');
+  if(soundEnabled){
+    wave.classList.remove('muted');
+    toggle.style.borderColor='rgba(236,72,153,0.2)';
+  }else{
+    wave.classList.add('muted');
+    toggle.style.borderColor='#ef4444';
+  }
+  playClickSound();
+}
+
 // === VOCAB DATA (Traffic theme) ===
 const VOCAB=[
 {hanzi:'事故',pinyin:'shìgù',meaning:'tai nạn'},
@@ -514,11 +640,13 @@ document.getElementById('theme-toggle').addEventListener('click',()=>{
   darkMode=!darkMode;
   if(darkMode)document.body.setAttribute('data-theme','dark');
   else document.body.removeAttribute('data-theme');
+  playClickSound();
 });
 
 function toggleNavMenu(){
   const menu=document.getElementById('nav-menu');
   menu.classList.toggle('hidden');
+  playClickSound();
 }
 
 function showSection(id){
@@ -526,6 +654,7 @@ function showSection(id){
   document.getElementById(id).classList.add('active');
   window.scrollTo(0,0);
   if(id==='sec-test')renderTestSummary();
+  playClickSound();
 }
 
 // === SCORE ===
@@ -533,7 +662,11 @@ function addScore(pts){
   score+=pts;
   updateScore();
   updateBadges();
-  if(pts>0)fireConfetti();
+  if(pts>0){
+    fireConfetti();
+    if(pts>=10)playSuccessSound();
+    else playCorrectSound();
+  }
 }
 
 function updateScore(){
@@ -581,10 +714,14 @@ function fireConfetti(){
     document.body.appendChild(el);
     setTimeout(()=>el.remove(),4000);
   }
+  playCelebrationSound();
 }
 
 // === TTS ===
-function speakWord(){speakChinese(VOCAB[currentCard].hanzi);}
+function speakWord(){
+  speakChinese(VOCAB[currentCard].hanzi);
+  playClickSound();
+}
 function speakChinese(text){
   if(speechSynth.speaking)speechSynth.cancel();
   const u=new SpeechSynthesisUtterance(text);
@@ -607,17 +744,20 @@ function renderFlashcard(){
 function flipCard(){
   flipped=!flipped;
   document.getElementById('current-flashcard').classList.toggle('flipped',flipped);
+  playFlipSound();
 }
 function nextCard(){
   if(currentCard<VOCAB.length-1){
     currentCard++;
     renderFlashcard();
+    playClickSound();
   }
 }
 function prevCard(){
   if(currentCard>0){
     currentCard--;
     renderFlashcard();
+    playClickSound();
   }
 }
 
@@ -631,6 +771,7 @@ function showExercise(num){
     case 4:renderExercise5(c);break;
     case 5:renderExercise6(c);break;
   }
+  playClickSound();
 }
 
 let touchDragEl=null;
@@ -653,6 +794,7 @@ document.addEventListener('click',function(e){
     document.querySelectorAll('.drag-item').forEach(d=>d.style.outline='none');
     touchDragEl=e.target;
     e.target.style.outline='3px solid var(--pink)';
+    playClickSound();
   }else if(touchDragEl&&e.target.classList.contains('drop-zone')){
     e.target.textContent=touchDragEl.dataset.word;
     e.target.dataset.filled=touchDragEl.dataset.word;
@@ -660,6 +802,7 @@ document.addEventListener('click',function(e){
     touchDragEl.style.opacity='0.3';
     touchDragEl.style.outline='none';
     touchDragEl=null;
+    playDropSound();
   }
 });
 
@@ -678,6 +821,7 @@ function checkB1(){
       addScore(5);
     }else{
       z.classList.add('wrong');
+      playWrongSound();
     }
   });
   document.getElementById('b1-result').innerHTML=`<p class="font-bold" style="color:${correct===total?'#10b981':'var(--pink)'}">${correct===total?'🎉 Hoàn hảo! ':''}Kết quả: ${correct}/${total} ✅</p>`;
@@ -695,9 +839,10 @@ function showB1Answer(){
     z.textContent=answers[idx]||answers[0];
     z.classList.add('correct');
   });
+  playClickSound();
 }
 
-// Bài 2 - ĐÃ SỬA
+// Bài 2
 function renderExercise2(c){
   let html=`<div class="card"><h3 class="font-bold text-lg mb-4" style="color:var(--pink)">🌸 Bài 2: Sắp xếp thành câu</h3><p class="text-sm mb-3" style="color:var(--text-muted)">💡 Nhấn từ để đưa vào ô, nhấn từ trong ô để bỏ ra</p><div class="space-y-6" id="b2-container">`;
   B2_DATA.forEach((item,i)=>{
@@ -718,8 +863,10 @@ function selectWordB2(el,idx){
   clone.onclick=function(){
     this.remove();
     el.classList.remove('placed');
+    playClickSound();
   };
   slot.appendChild(clone);
+  playDropSound();
 }
 
 function checkB2(){
@@ -736,6 +883,7 @@ function checkB2(){
     }else{
       slot.style.border='2px solid #ef4444';
       slot.style.background='#fee2e2';
+      playWrongSound();
     }
   });
   document.getElementById('b2-result').innerHTML=`<p class="font-bold" style="color:${correct===B2_DATA.length?'#10b981':'var(--pink)'}">${correct===B2_DATA.length?'🎉 Hoàn hảo! ':''}Kết quả: ${correct}/${B2_DATA.length} ✅</p>`;
@@ -748,6 +896,7 @@ function showB2Answer(){
     const slot=document.getElementById(`b2-slot-${i}`);
     slot.innerHTML=`<span class="word-card" style="background:#d1fae5;border-color:#10b981">${item.answer}</span>`;
   });
+  playClickSound();
 }
 
 // Bài 3
@@ -775,6 +924,7 @@ function checkB3(){
 
 function showB3Hints(){
   for(let i=0;i<5;i++)document.getElementById(`b3-hint-${i}`).classList.remove('hidden');
+  playClickSound();
 }
 
 // Bài 5
@@ -808,6 +958,7 @@ function showB5Hints(){
   const hints=B5_LINES.filter(l=>l.input).map((l,i)=>`<p><strong style="color:var(--pink)">B${i+1}:</strong> ${l.hint}</p>`).join('');
   document.getElementById('b5-hints').innerHTML=hints;
   document.getElementById('b5-hints').classList.remove('hidden');
+  playClickSound();
 }
 
 // Bài 6
@@ -831,6 +982,7 @@ function checkB6(){
       document.getElementById(`b6-${i}`).style.borderColor='#10b981';
     }else{
       document.getElementById(`b6-${i}`).style.borderColor='#ef4444';
+      playWrongSound();
     }
   });
   document.getElementById('b6-result').innerHTML=`<p class="font-bold" style="color:${correct===B6_DATA.length?'#10b981':'var(--pink)'}">${correct===B6_DATA.length?'🎉 Hoàn hảo! ':''}Kết quả: ${correct}/${B6_DATA.length} ✅</p>`;
@@ -840,6 +992,7 @@ function checkB6(){
 
 function showB6Answer(){
   B6_DATA.forEach((_,i)=>document.getElementById(`b6-ans-${i}`).classList.remove('hidden'));
+  playClickSound();
 }
 
 // === LISTENING ===
@@ -862,6 +1015,7 @@ function toggleAudio(){
     audioPlaying=true;
     document.getElementById('audio-play-btn').innerHTML='<i data-lucide="pause" style="width:20px;height:20px"></i> Dừng';
     lucide.createIcons();
+    playClickSound();
   }
 }
 
@@ -874,6 +1028,7 @@ function replayAudio(){
 function setSpeed(s){
   audioSpeed=s;
   document.querySelectorAll('.speed-btn').forEach(b=>b.classList.toggle('active',parseFloat(b.dataset.speed)===s));
+  playClickSound();
 }
 
 function showListenEx(num){
@@ -881,6 +1036,7 @@ function showListenEx(num){
   if(num===1)renderListen11(c);
   else if(num===2)renderListen12(c);
   else renderListen13(c);
+  playClickSound();
 }
 
 function renderListen11(c){
@@ -908,6 +1064,7 @@ function checkL11(){
       }else if(el){
         el.style.borderColor='#ef4444';
         el.style.background='#fee2e2';
+        playWrongSound();
       }
     });
   });
@@ -927,6 +1084,7 @@ function showL11Ans(){
       }
     });
   });
+  playClickSound();
 }
 
 function renderListen12(c){
@@ -945,6 +1103,8 @@ function checkL12(){
     if(sel&&(sel.value==='true')===item.answer){
       correct++;
       addScore(5);
+    }else{
+      playWrongSound();
     }
   });
   document.getElementById('l12-result').innerHTML=`<p class="font-bold" style="color:${correct===LISTEN_12.length?'#10b981':'var(--pink)'}">${correct===LISTEN_12.length?'🎉 Hoàn hảo! ':''}${correct}/${LISTEN_12.length} ✅</p>`;
@@ -962,6 +1122,7 @@ function showL12Ans(){
       }
     });
   });
+  playClickSound();
 }
 
 function renderListen13(c){
@@ -986,6 +1147,7 @@ function checkL13(){
 
 function showL13Ans(){
   for(let i=0;i<5;i++)document.getElementById(`l13-ans-${i}`).classList.remove('hidden');
+  playClickSound();
 }
 
 // === WRITING ===
@@ -1038,6 +1200,7 @@ function checkWriting(){
     fb.innerHTML += '<br>🎉 <strong>Tuyệt vời! Bạn đã hoàn thành xuất sắc!</strong>';
   }else{
     fb.innerHTML += '<br>💪 <strong>Cố lên nhé, bạn gần hoàn thành rồi!</strong>';
+    playWrongSound();
   }
   markCompleted('b7',allGood?1:0,1);
 }
